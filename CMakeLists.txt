@@ -29,11 +29,11 @@ juce_add_plugin(SimpleKeys
     PRODUCT_NAME "Simple Keys")
 
 target_sources(SimpleKeys PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginProcessor.h
-    Source/PluginEditor.cpp
-    Source/PluginEditor.h
-    Source/InspireGenerator.h)
+    PluginProcessor.cpp
+    PluginProcessor.h
+    PluginEditor.cpp
+    PluginEditor.h
+    InspireGenerator.h)
 
 target_compile_definitions(SimpleKeys PUBLIC
     JUCE_WEB_BROWSER=0
