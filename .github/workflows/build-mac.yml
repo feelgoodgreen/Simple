@@ -1,0 +1,40 @@
+yaml
+name: Build macOS plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (universal)
+        run: |
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Collect, sign and zip
+        run: |
+          mkdir -p stage
+          find build -type d \( -name "*.vst3" -o -name "*.component" -o -name "*.app" \) -prune -exec cp -R {} stage/ \;
+          cd stage
+          for b in *; do
+            codesign --force --deep -s - "$b"
+            ditto -c -k --keepParent "$b" "${b// /-}.zip"
+          done
+          ls -la
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpleKeys-macOS
+          path: stage/*.zip
