@@ -1,4 +1,3 @@
-yaml
 name: Build macOS plugin
 
 on:
@@ -12,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Configure (universal)
+      - name: Configure
         run: |
           cmake -B build \
             -DCMAKE_BUILD_TYPE=Release \
